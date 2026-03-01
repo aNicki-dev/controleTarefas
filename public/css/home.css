@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f8ecfc;
+}
+
+.navbar{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 30px;
+    background-color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+
+}
+
+.nomeSite{
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #1a1a1a;;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    margin-left: auto; 
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.nav-links a {
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color:#6c63ff;
+}
+
+.logo{
+    width: 45px;
+    height: 45px;
+    transition: 0.3s;
+}
+.logo:hover{
+    transform: scale(1.1);
+}
+
+.tarefas {
+    padding: 20px 30px;
+    margin-top: 10px;
+}
+
+.cards {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.filtro {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 15px;
+    background-color: #ffffff;
+    color: #2c2a38; 
+    cursor: pointer;
+    font-size:medium;
+    transition: 0.3s;
+}
+
+.filtro:hover {
+    background-color: #e4e4ef;
+}
+
+.filtro.ativo {
+    background-color: #6c63ff;
+    color: white;
+}
+
+.lista-tarefas {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.card-tarefa {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 20px;
+    width: 50%;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+}
+
+.status {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #6c63ff;
+    border-radius: 50%;
+}
+
+.card-tarefa.concluida .status {
+    background-color: #6c63ff;
+}
+
+.card-tarefa.concluida p {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.btn-add {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border: none;
+    border-radius: 50%;
+    background-color: #6c63ff;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(108, 99, 255, 0.4);
+    transition: 0.3s;
+}
+
+.btn-add:hover {
+    transform: scale(1.1);
+}
