@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Home</title>
     <link rel="stylesheet" href="{{ asset('css/home.css') }}">
 </head>
 <body>
@@ -12,9 +12,8 @@
             <img class="logo" src="{{ asset('imagens/logo.png') }}" />
             <div class="nomeSite">Fluxo de Tarefas</div>
             <ul class="nav-links">
-                <li><a href="#">Início</a></li>
-                <li><a href="#">Serviços</a></li>
-                <li><a href="#">Contato</a></li>
+                <li><a href="{{ url('/') }}">Início</a></li>
+                <li><a href="{{ url('/consulta') }}">Consultas</a></li> 
             </ul>
         </nav>
     </header>
