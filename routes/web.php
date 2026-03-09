@@ -28,6 +28,22 @@ Route::get('/consulta', function () {
     return view('consulta', compact('tarefas', 'usuarios'));
 });
 
+Route::get('/consulta/tarefas', function () {
+    $tarefas = Tarefa::all();
+    return view('consulta-tarefas', compact('tarefas'));
+});
+
+Route::get('/consulta/usuarios', function () {
+    $usuarios = Usuario::all();
+    return view('consulta-usuarios', compact('usuarios'));
+});
+
+Route::get('/consulta/geral', function () {
+    $tarefas = Tarefa::all();
+    $usuarios = Usuario::all();
+    return view('consulta-geral', compact('tarefas', 'usuarios'));
+});
+
 Route::get('/tarefa','App\Http\Controllers\TarefaController@index');
 
 

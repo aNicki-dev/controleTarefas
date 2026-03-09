@@ -5,40 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Total de Tarefas</title>
     <link rel="stylesheet" href="{{ asset('css/consulta.css') }}">
-
 </head>
 <body>
-    <header>
-        <nav class="navbar">
-            <img class="logo" src="{{ asset('imagens/logo.png') }}" />
-            <div class="nomeSite">Fluxo de Tarefas</div>
-            <ul class="nav-links">
-                <li><a href="{{ url('/') }}">Início</a></li>
-                <li><a href="{{ url('/consulta') }}">Consultas</a></li>
-            </ul>
-        </nav>
-    </header>
+<header>
+    <nav class="navbar">
+        <img class="logo" src="{{ asset('imagens/logo.png') }}" />
+        <div class="nomeSite">Fluxo de Tarefas</div>
+        <ul class="nav-links">
+            <li><a href="{{ url('/') }}">Início</a></li>
+            <li><a href="{{ url('/consulta') }}">Consultas</a></li>
+        </ul>
+    </nav>
+</header>
 
- <table class="table">
-  <thead>
-    <tr>
-      <th scope="col">ID</th>
-      <th scope="col">Nome da Tarefa</th>
-      <th scope="col">Descrição</th>
-    </tr>
+<div class="cards-container">
+    <a href="{{ url('/consulta/tarefas') }}" class="card">
+        <h3>Tarefas</h3>
+        <div class="numero">{{ $tarefas->count() }}</div>
+        <p>tarefas cadastradas</p>
+    </a>
 
-  </thead>
-  <tbody>
-    @foreach($tarefa as $c)
-        <tr>
-            <td>{{$c->id}}</td>
-            <td>{{$c->nomeTarefa}}</td>
-            <td>{{$c->descTarefa}}</td>
+    <a href="{{ url('/consulta/usuarios') }}" class="card">
+        <h3>Usuários</h3>
+        <div class="numero">{{ $usuarios->count() }}</div>
+        <p>usuários cadastrados</p>
+    </a>
 
-        </tr>
-    @endforeach
-  </tbody>
-</table>
+    <a href="{{ url('/consulta/geral') }}" class="card">
+        <h3>Visão Geral</h3>
+        <div class="numero">{{ $tarefas->count() + $usuarios->count() }}</div>
+        <p>registros no total</p>
+    </a>
+</div>
 
 </body>
 </html>

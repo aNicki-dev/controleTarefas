@@ -11,7 +11,7 @@ class TarefaController extends Controller
     public function index()
     {   
         $tarefa = Tarefa::all();
-        return view('tarefa')->with('tarefa',$tarefa);        
+        return view('consulta')->with('tarefa',$tarefa);        
     }
     
 

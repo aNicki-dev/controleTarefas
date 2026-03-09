@@ -74,3 +74,33 @@ body {
 .table th {
     background-color: #c9c7ff;
 }
+
+.cards-container {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    padding: 3rem 2rem;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    width: 220px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(150, 100, 200, 0.2);
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-top: 5px solid #a855f7;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 30px rgba(150, 100, 200, 0.35);
+}
+
+.card h3 { color: #7c3aed; font-size: 1.1rem; margin-bottom: 0.5rem; }
+.card .numero { font-size: 2rem; font-weight: bold; color: #a855f7; }
