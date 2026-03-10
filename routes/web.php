@@ -41,7 +41,10 @@ Route::get('/consulta/usuarios', function () {
 Route::get('/consulta/geral', function () {
     $tarefas = Tarefa::all();
     $usuarios = Usuario::all();
-    return view('consulta-geral', compact('tarefas', 'usuarios'));
+    $usuariosComMaisTarefas = Usuario::withCount('tarefas')
+                            ->orderBy('tarefas_count', 'desc')
+                            ->get();
+    return view('consulta-geral', compact('tarefas', 'usuarios', 'usuariosComMaisTarefas'));
 });
 
 Route::get('/tarefa','App\Http\Controllers\TarefaController@index');

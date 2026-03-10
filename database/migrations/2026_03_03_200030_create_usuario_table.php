@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('nomeUsuario');
             $table->string('emailUsuario');
-
+            $table->string('cargo')->nullable();
             $table->timestamps();
         });
     }

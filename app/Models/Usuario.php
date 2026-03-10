@@ -13,5 +13,10 @@ class Usuario extends Model
 
     public $fillable = ['id','nomeUsuario','emailUsuario'];
 
+    public function tarefas()
+    {
+        return $this->belongsToMany(Tarefa::class, 'tarefa_usuario', 'usuario_id', 'tarefa_id');
+    }
+
 }
 

@@ -15,7 +15,9 @@ return new class extends Migration
             $table->id();
             $table->string('nomeTarefa');
             $table->string('descTarefa');
-
+            $table->enum('status', ['pendente', 'em andamento', 'concluída'])->default('pendente');
+            $table->enum('prioridade', ['baixa', 'média', 'alta'])->default('média');
+            $table->date('dataVencimento')->nullable();
             $table->timestamps();
         });
     }
