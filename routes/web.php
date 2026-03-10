@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Models\Tarefa;
 use App\Models\Usuario;
+use App\Http\Controllers\ContatoController;
 
 
 /*
@@ -51,6 +52,11 @@ Route::get('/tarefa','App\Http\Controllers\TarefaController@index');
 
 
 Route::get('/usuario','App\Http\Controllers\UsuarioController@index');
+
+Route::get('/contato', [ContatoController::class, 'index'])->name('contato.index');
+Route::post('/criar-contato', [ContatoController::class, 'store'])->name('contato.store');
+Route::get('/enviar-contato', [ContatoController::class, 'create'])->name('contato.create');
+
 
 
 

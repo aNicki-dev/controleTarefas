@@ -5,6 +5,9 @@
     <title>Visão Geral</title>
     <link rel="stylesheet" href="{{ asset('css/consulta-geral.css') }}">
 </head>
+
+
+
 <body>
     <div class="container">
         <a href="{{ url('/consulta') }}" class="back">← Voltar</a>

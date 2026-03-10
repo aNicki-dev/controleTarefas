@@ -36,10 +36,23 @@ td {
 tr:last-child td { border-bottom: none; }
 
 .back {
-    display: inline-block;
-    margin-bottom: 1rem;
-    color: #7c3aed;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 1.5rem 0 1.5rem 1.5rem;
+    padding: 0.5rem 1.2rem;
+    background: white;
+    color: #aa5cf3;
     text-decoration: none;
+    border-radius: 8px;
+    font-weight: 500;
+    box-shadow: 0 2px 8px rgba(150, 100, 200, 0.2);
+    border: 1px solid #e9d5ff;
+    transition: 0.2s;
 }
 
-.back:hover { text-decoration: underline; }
+.back:hover {
+    background: #c69af0;
+    color: white;
+    transform: translateX(-3px);
+}

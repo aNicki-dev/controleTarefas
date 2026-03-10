@@ -8,17 +8,24 @@
 </head>
 <body>
 <header>
-    <nav class="navbar">
-        <img class="logo" src="{{ asset('imagens/logo.png') }}" />
-        <div class="nomeSite">Fluxo de Tarefas</div>
-        <ul class="nav-links">
-            <li><a href="{{ url('/') }}">Início</a></li>
-            <li><a href="{{ url('/consulta') }}">Consultas</a></li>
-        </ul>
-    </nav>
-</header>
+        <nav class="navbar">
+            <img class="logo" src="{{ asset('imagens/logo.png') }}" />
+            <div class="nomeSite">Fluxo de Tarefas</div>
+            <ul class="nav-links">
+                <li><a href="{{ url('/') }}">Início</a></li>
+                <li><a href="{{ url('/consulta') }}">Consultas</a></li>
+                <li><a href="{{ url('/contato') }}">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
 
 <div class="cards-container">
+    <a href="{{ url('/consulta/geral') }}" class="card">
+        <h3>Visão Geral</h3>
+        <div class="numero">{{ $tarefas->count() + $usuarios->count() }}</div>
+        <p>registros no total</p>
+    </a>
+
     <a href="{{ url('/consulta/tarefas') }}" class="card">
         <h3>Tarefas</h3>
         <div class="numero">{{ $tarefas->count() }}</div>
@@ -31,11 +38,6 @@
         <p>usuários cadastrados</p>
     </a>
 
-    <a href="{{ url('/consulta/geral') }}" class="card">
-        <h3>Visão Geral</h3>
-        <div class="numero">{{ $tarefas->count() + $usuarios->count() }}</div>
-        <p>registros no total</p>
-    </a>
 </div>
 
 </body>

@@ -13,7 +13,8 @@
             <div class="nomeSite">Fluxo de Tarefas</div>
             <ul class="nav-links">
                 <li><a href="{{ url('/') }}">Início</a></li>
-                <li><a href="{{ url('/consulta') }}">Consultas</a></li> 
+                <li><a href="{{ url('/consulta') }}">Consultas</a></li>
+                <li><a href="{{ url('/contato') }}">Contato</a></li>
             </ul>
         </nav>
     </header>
