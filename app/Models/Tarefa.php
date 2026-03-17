@@ -11,7 +11,5 @@ class Tarefa extends Model
 
     protected $table = 'tarefa';
 
-    public $fillable = ['id','nomeTarefa','descTarefa'];
-
+    public $fillable = ['nomeTarefa', 'descTarefa'];
 }
-

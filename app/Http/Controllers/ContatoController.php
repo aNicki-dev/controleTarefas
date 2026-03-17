@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Contato;
-use App\Models\Usuario;
 use Illuminate\Http\Request;
 
 class ContatoController extends Controller
@@ -13,18 +12,18 @@ class ContatoController extends Controller
      */
     public function index()
     {
-        $contato = Contato::all();
-        //$contato = ContatoModel::where('idContato',4)->get();
-        //$contato = ContatoModel::where('nome','ana')->get();        
-        //$contato = ContatoModel::where('idContato','>',2)->get();
-        //$contato = ContatoModel::where('idContato','>',2)->get();
-        //$contato = ContatoModel::where('nome','=','Antonio')->get();
-        //$contato = ContatoModel::where('idContato','>',0)->orderBy('nome','desc')->get();
-        //$contato = ContatoModel::where('idContato','>',0)->orderBy('nome','asc')->get();        
+        $contato = Contato::all();     
 
         return view('contato',compact('contato'));
 
     }
+    
+    public function indexApi()
+    {
+        $contato = Contato::all();
+        return$contato;      
+    }
+    
 
     /**
      * Show the form for creating a new resource.

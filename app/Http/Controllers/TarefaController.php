@@ -10,20 +10,35 @@ class TarefaController extends Controller
 
     public function index()
     {   
+        $tarefas = Tarefa::all();
+        return view('tarefa', compact('tarefas')); 
+    }
+
+    public function indexApi()
+    {
         $tarefa = Tarefa::all();
-        return view('consulta')->with('tarefa',$tarefa);        
+        return$tarefa;      
     }
     
 
     public function create()
     {
-        
+        return 
+        view('Tarefa');
     }
+
 
 
     public function store(Request $request)
     {
-        
+        $tarefa = new Tarefa();
+        $tarefa->nomeTarefa = $request->txNomeTarefa;
+        $tarefa->descTarefa = $request->txDescTarefa;
+        $tarefa->created_at = date('Y-m-d H:i:s');
+        $tarefa->updated_at = date('Y-m-d H:i:s');
+        $tarefa->save();
+
+        return redirect()->route('tarefa.index')->with('sucesso', 'Tarefa cadastrada com sucesso!');
     }
 
  
