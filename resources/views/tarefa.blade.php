@@ -19,21 +19,26 @@
 </header>
 
 <body>
-    <form action="/criar-tarefa" method="post">
-        @csrf
-        <div class="">
-            <input type="text" name="txNomeTarefa" placeholder="Nome da Tarefa" />
-        </div>
-        <div>
-            <input type="text" name="txDescTarefa" placeholder="Descrição" />
-        </div>
+    <div class="container">
+        <div class="card">
+            <form action="/criar-tarefa" method="post">
+                @csrf
+                <div class="">
+                <h2>Registro de tarefas</h2> <br>
+                <input type="text" name="txNomeTarefa" placeholder="Nome da Tarefa" />
+                </div>
+                <div>
+                <input type="text" name="txDescTarefa" placeholder="Descrição" />
+            </div>
             <input type="submit" value="Enviar" />
         </div>
     </form>
     @if(session('sucesso'))
-        <div class="alerta-sucesso">
-            {{ session('sucesso') }}
-        </div>
+    <div class="alerta-sucesso">
+        {{ session('sucesso') }}
+    </div>
     @endif
+</div>
+</div>
 </body>
 </html>

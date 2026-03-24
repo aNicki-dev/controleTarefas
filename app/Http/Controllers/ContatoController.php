@@ -7,81 +7,79 @@ use Illuminate\Http\Request;
 
 class ContatoController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
         $contato = Contato::all();     
-
-        return view('contato',compact('contato'));
-
+        return view('contato', compact('contato'));
     }
     
     public function indexApi()
     {
-        $contato = Contato::all();
-        return$contato;      
+        return Contato::all();
     }
-    
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        return 
-        view('Contato');
+        return view('contato'); // padronizado (minúsculo)
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
+        $request->validate([
+            'txNome' => 'required|max:255',
+            'txEmail' => 'required|email',
+            'txAssunto' => 'required|max:255',
+            'txMensagem' => 'required'
+        ]);
+
         $contato = new Contato();
-        $contato-> nome = $request -> txNome;
-        $contato-> email = $request -> txEmail;
-        $contato-> assunto = $request -> txAssunto;
-        $contato-> mensagem = $request -> txMensagem;
-        $contato->created_at = date('Y-m-d H:i:s');
-        $contato -> updated_at = date('Y-m-d H:i:s');
+        $contato->nome = $request->txNome;
+        $contato->email = $request->txEmail;
+        $contato->assunto = $request->txAssunto;
+        $contato->mensagem = $request->txMensagem;
         $contato->save();
 
-        return redirect()->route('contato.index')->with('sucesso', 'Mensagem enviada com sucesso!');
-        return view('contato');
-        
+        return redirect()
+            ->route('contato.index')
+            ->with('sucesso', 'Mensagem enviada com sucesso!');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(string $id)
     {
-        //
+        $contato = Contato::findOrFail($id);
+        return view('editar-contato', compact('contato'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, string $id)
     {
-        //
+        $request->validate([
+            'txNome' => 'required|max:255',
+            'txEmail' => 'required|email',
+            'txAssunto' => 'required|max:255',
+            'txMensagem' => 'required'
+        ]);
+
+        $contato = Contato::findOrFail($id);
+
+        $contato->nome = $request->txNome;
+        $contato->email = $request->txEmail;
+        $contato->assunto = $request->txAssunto;
+        $contato->mensagem = $request->txMensagem;
+
+        $contato->save();
+
+        return redirect()
+            ->route('contato.index')
+            ->with('sucesso', 'Contato atualizado com sucesso!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(string $id)
     {
-        //
+        $contato = Contato::findOrFail($id);
+        $contato->delete();
+
+        return redirect()
+            ->route('contato.index')
+            ->with('sucesso', 'Contato excluído com sucesso!');
     }
 }

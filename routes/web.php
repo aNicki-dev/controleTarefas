@@ -45,3 +45,13 @@ Route::post('/criar-tarefa', [TarefaController::class, 'store'])->name('tarefa.s
 Route::get('/contato', [ContatoController::class, 'index'])->name('contato.index');
 Route::post('/criar-contato', [ContatoController::class, 'store'])->name('contato.store');
 Route::get('/enviar-contato', [ContatoController::class, 'create'])->name('contato.create');
+
+
+// Mostrar formulário de edição
+Route::get('/contato/{id}/editar', [ContatoController::class, 'edit'])->name('contato.edit');
+
+// Atualizar contato
+Route::put('/contato/{id}', [ContatoController::class, 'update'])->name('contato.update');
+
+// Deletar contato
+Route::delete('/contato/{id}', [ContatoController::class, 'destroy'])->name('contato.destroy');
