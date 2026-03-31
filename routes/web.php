@@ -43,15 +43,15 @@ Route::post('/criar-tarefa', [TarefaController::class, 'store'])->name('tarefa.s
 
 // Contato
 Route::get('/contato', [ContatoController::class, 'index'])->name('contato.index');
-Route::post('/criar-contato', [ContatoController::class, 'store'])->name('contato.store');
+Route::post('/criar-contato', [ContatoController::class, 'storeApi'])->name('contato.store');
 Route::get('/enviar-contato', [ContatoController::class, 'create'])->name('contato.create');
-
+Route::get('/contato/indexApi', [ContatoController::class, 'indexApi'])->name('contato.indexApi');
 
 // Mostrar formulário de edição
 Route::get('/contato/{id}/editar', [ContatoController::class, 'edit'])->name('contato.edit');
 
 // Atualizar contato
-Route::put('/contato/{id}', [ContatoController::class, 'update'])->name('contato.update');
+Route::put('/contato/{id}', [ContatoController::class, 'updateApi'])->name('contato.update');
 
 // Deletar contato
-Route::delete('/contato/{id}', [ContatoController::class, 'destroy'])->name('contato.destroy');
+Route::delete('/contato/{id}', [ContatoController::class, 'destroyApi'])->name('contato.destroy');

@@ -19,5 +19,10 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::get('/contato','App\Http\Controllers\ContatoController@indexApi');
+Route::post('/contato','App\Http\Controllers\ContatoController@storeApi');
+Route::delete('/contato/{id}','App\Http\Controllers\ContatoController@destroyApi');
+Route::put('/contato/{id}','App\Http\Controllers\ContatoController@updateApi');
+
+
 
 Route::get('/tarefa','App\Http\Controllers\TarefaController@indexApi');

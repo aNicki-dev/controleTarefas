@@ -15,7 +15,8 @@ class ContatoController extends Controller
     
     public function indexApi()
     {
-        return Contato::all();
+        $contato = Contato::all();
+        return $contato;
     }
 
     public function create()
@@ -23,7 +24,7 @@ class ContatoController extends Controller
         return view('contato'); // padronizado (minúsculo)
     }
 
-    public function store(Request $request)
+    public function storeApi(Request $request)
     {
         $request->validate([
             'txNome' => 'required|max:255',
@@ -50,7 +51,7 @@ class ContatoController extends Controller
         return view('editar-contato', compact('contato'));
     }
 
-    public function update(Request $request, string $id)
+    public function updateApi(Request $request, string $id)
     {
         $request->validate([
             'txNome' => 'required|max:255',
@@ -73,7 +74,7 @@ class ContatoController extends Controller
             ->with('sucesso', 'Contato atualizado com sucesso!');
     }
 
-    public function destroy(string $id)
+    public function destroyApi(string $id)
     {
         $contato = Contato::findOrFail($id);
         $contato->delete();
