@@ -55,3 +55,7 @@ Route::put('/contato/{id}', [ContatoController::class, 'updateApi'])->name('cont
 
 // Deletar contato
 Route::delete('/contato/{id}', [ContatoController::class, 'destroyApi'])->name('contato.destroy');
+
+Route::get('/tarefa/{id}/editar', [TarefaController::class, 'edit'])->name('tarefa.edit');
+Route::put('/tarefa/{id}', [TarefaController::class, 'update'])->name('tarefa.update');
+Route::delete('/tarefa/{id}', [TarefaController::class, 'destroy'])->name('tarefa.destroy');

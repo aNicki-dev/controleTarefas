@@ -59,6 +59,7 @@
                     <th>Status</th>
                     <th>Prioridade</th>
                     <th>Vencimento</th>
+                    <th>Ações</th>  <!-- ← adicionar -->
                 </tr>
             </thead>
             <tbody>
@@ -78,6 +79,16 @@
                         </span>
                     </td>
                     <td>{{ $t->dataVencimento ?? '-' }}</td>
+                    <td>
+                        <div style="display: flex; gap: 0.4rem; align-items: center;">
+                            <a href="{{ route('tarefa.edit', $t->id) }}" class="btn-editar">Editar</a>
+                            <form action="{{ route('tarefa.destroy', $t->id) }}" method="POST">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn-deletar" onclick="return confirm('Tem certeza?')">Excluir</button>
+                            </form>
+                        </div>
+                    </td>
                 </tr>
                 @endforeach
             </tbody>

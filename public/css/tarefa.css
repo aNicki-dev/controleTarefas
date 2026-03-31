@@ -171,3 +171,32 @@ tr:last-child td { border-bottom: none; }
 .badge-amarelo { background: #fef3c7; color: #92400e; }
 .badge-cinza { background: #f3f4f6; color: #374151; }
 .badge-vermelho { background: #fee2e2; color: #991b1b; }
+
+.btn-editar {
+    padding: 0.3rem 0.8rem;
+    background: #a855f7;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: 0.2s;
+    display: inline-block;
+}
+
+.btn-editar:hover { background: #7c3aed; }
+
+.btn-deletar {
+    padding: 0.3rem 0.8rem;
+    background: white;
+    color: #ef4444;
+    border: 1px solid #ef4444;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-deletar:hover {
+    background: #ef4444;
+    color: white;
+}

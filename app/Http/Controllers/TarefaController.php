@@ -50,18 +50,29 @@ class TarefaController extends Controller
  
     public function edit(string $id)
     {
-        
+        $tarefa = Tarefa::findOrFail($id);
+        return view('tarefa-editar', compact('tarefa'));
     }
-
 
     public function update(Request $request, string $id)
     {
-        
-    }
+        $tarefa = Tarefa::findOrFail($id);
+        $tarefa->nomeTarefa = $request->txNomeTarefa;
+        $tarefa->descTarefa = $request->txDescTarefa;
+        $tarefa->status = $request->txStatus;
+        $tarefa->prioridade = $request->txPrioridade;
+        $tarefa->dataVencimento = $request->txData;
+        $tarefa->updated_at = date('Y-m-d H:i:s');
+        $tarefa->save();
 
+        return redirect()->route('tarefa.index')->with('sucesso', 'Tarefa atualizada com sucesso!');
+    }
 
     public function destroy(string $id)
     {
-        
+        $tarefa = Tarefa::findOrFail($id);
+        $tarefa->delete();
+
+        return redirect()->route('tarefa.index')->with('sucesso', 'Tarefa excluída com sucesso!');
     }
 }
