@@ -12,9 +12,10 @@
     <nav class="navbar">
         <img class="logo" src="{{ asset('imagens/logo.png') }}" />
         <ul class="nav-links">
-            <li><a href="{{ url('/') }}">Início</a></li>
-            <li><a href="{{ url('/tarefa') }}">Tarefa</a></li>
-            <li><a href="{{ url('/consulta') }}">Consultas</a></li>
+                <li><a href="{{ url('/') }}">Início</a></li>
+                <li><a href="{{ url('/tarefa') }}">Tarefa</a></li>
+                <li><a href="{{ url('/consulta') }}">Consultas</a></li>
+                <li><a href="{{ url('/contato') }}">Contato</a></li>
         </ul>
     </nav>
 </header>

@@ -68,6 +68,16 @@ class TarefaController extends Controller
         return redirect()->route('tarefa.index')->with('sucesso', 'Tarefa atualizada com sucesso!');
     }
 
+    public function updateStatus(Request $request, string $id)
+    {
+        $tarefa = Tarefa::findOrFail($id);
+        $tarefa->status = $request->status;
+        $tarefa->updated_at = date('Y-m-d H:i:s');
+        $tarefa->save();
+
+        return redirect()->back()->with('sucesso', 'Status atualizado!');
+    }
+
     public function destroy(string $id)
     {
         $tarefa = Tarefa::findOrFail($id);

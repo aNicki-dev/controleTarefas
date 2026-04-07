@@ -48,6 +48,7 @@ body {
     flex-direction: row;    /* lado a lado */
     gap: 2rem;
     align-items: flex-start;
+    justify-content: center;
 }
 
 .form-box {

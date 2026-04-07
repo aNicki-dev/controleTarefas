@@ -35,6 +35,11 @@ Route::get('/consulta/geral', function () {
     return view('consulta-geral', compact('tarefas', 'usuarios', 'usuariosComMaisTarefas'));
 });
 
+Route::get('/', function () {
+    $tarefas = Tarefa::all();
+    return view('home', compact('tarefas'));
+});
+
 Route::get('/usuario', 'App\Http\Controllers\UsuarioController@index');
 
 // Tarefa - agora usando TarefaController
@@ -59,3 +64,5 @@ Route::delete('/contato/{id}', [ContatoController::class, 'destroyApi'])->name('
 Route::get('/tarefa/{id}/editar', [TarefaController::class, 'edit'])->name('tarefa.edit');
 Route::put('/tarefa/{id}', [TarefaController::class, 'update'])->name('tarefa.update');
 Route::delete('/tarefa/{id}', [TarefaController::class, 'destroy'])->name('tarefa.destroy');
+
+Route::patch('/tarefa/{id}/status', [TarefaController::class, 'updateStatus'])->name('tarefa.status');

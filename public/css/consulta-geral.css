@@ -2,7 +2,7 @@
 
 body {
     font-family: 'Roboto', sans-serif;
-    background: #f5f0ff;
+    background: #f8ecfc;
 }
 
 .container {
@@ -11,8 +11,8 @@ body {
     padding: 0 1rem;
 }
 
-h1 { color: #b679f0; margin-bottom: 1.5rem; }
-h3 { color: #a56cda; margin: 2rem 0 1rem; }
+h1 { color: #6c63ff; margin-bottom: 1.5rem; }
+h3 { color: #6c63ff; margin: 2rem 0 1rem; }
 
 table {
     width: 100%;
@@ -25,7 +25,7 @@ table {
 }
 
 th {
-    background: #c9c7ff; /*c9c7ff;*/
+    background: #6c63ff; /*c9c7ff;*/
     color: white;
     padding: 1rem;
 }
@@ -44,7 +44,7 @@ tr:last-child td { border-bottom: none; }
     margin: 1.5rem 0 1.5rem 1.5rem;
     padding: 0.5rem 1.2rem;
     background: white;
-    color: #aa5cf3;
+    color: #6c63ff;
     text-decoration: none;
     border-radius: 8px;
     font-weight: 500;
@@ -54,7 +54,7 @@ tr:last-child td { border-bottom: none; }
 }
 
 .back:hover {
-    background: #c69af0;
+    background: #6c63ff;
     color: white;
     transform: translateX(-3px);
 }
