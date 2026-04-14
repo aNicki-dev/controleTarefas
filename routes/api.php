@@ -3,6 +3,9 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
+use App\Http\Controllers\UsuarioController;
+
+
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -24,5 +27,8 @@ Route::delete('/contato/{id}','App\Http\Controllers\ContatoController@destroyApi
 Route::put('/contato/{id}','App\Http\Controllers\ContatoController@updateApi');
 
 
-
 Route::get('/tarefa','App\Http\Controllers\TarefaController@indexApi');
+
+
+Route::post('/login', [UsuarioController::class, 'login']);
+Route::middleware('auth:sanctum')->get('/perfil', [UsuarioController::class, 'perfil']);

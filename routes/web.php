@@ -5,6 +5,9 @@ use App\Models\Tarefa;
 use App\Models\Usuario;
 use App\Http\Controllers\ContatoController;
 use App\Http\Controllers\TarefaController;
+use App\Http\Middleware\Authenticate;
+use App\Http\Controllers\UsuarioController;
+
 
 Route::get('/', function () {
     return view('home');
@@ -30,8 +33,8 @@ Route::get('/consulta/geral', function () {
     $tarefas = Tarefa::all();
     $usuarios = Usuario::all();
     $usuariosComMaisTarefas = Usuario::withCount('tarefas')
-                            ->orderBy('tarefas_count', 'desc')
-                            ->get();
+        ->orderBy('tarefas_count', 'desc')
+        ->get();
     return view('consulta-geral', compact('tarefas', 'usuarios', 'usuariosComMaisTarefas'));
 });
 
@@ -66,3 +69,26 @@ Route::put('/tarefa/{id}', [TarefaController::class, 'update'])->name('tarefa.up
 Route::delete('/tarefa/{id}', [TarefaController::class, 'destroy'])->name('tarefa.destroy');
 
 Route::patch('/tarefa/{id}/status', [TarefaController::class, 'updateStatus'])->name('tarefa.status');
+
+
+//Acessar a View para a criação do usuário
+Route::get('/usuario', function () {
+    return view('usuario');
+});
+
+//Chamar o store para criar o usuário
+Route::post('/usuario-criar','App\Http\Controllers\UsuarioController@store');
+
+Route::get('/login', function () {
+return view('login');
+
+})->name('login');
+
+Route::get('/dashboard', function () {
+
+return view('paineladministrativo/dashboard');
+
+})->middleware(Authenticate::class);
+
+Route::post('/fazerLogin','App\Http\Controllers\UsuarioController@fazerLogin');
+Route::get('/logout','App\Http\Controllers\UsuarioController@fazerLogOut');

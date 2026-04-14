@@ -21,7 +21,7 @@ class ContatoController extends Controller
 
     public function create()
     {
-        return view('contato'); // padronizado (minúsculo)
+        return view('contato'); 
     }
 
     public function storeApi(Request $request)
@@ -42,7 +42,8 @@ class ContatoController extends Controller
 
         return redirect()
             ->route('contato.index')
-            ->with('sucesso', 'Mensagem enviada com sucesso!');
+            ->with('sucesso', 'Mensagem enviada com sucesso!'
+        );
     }
 
     public function edit(string $id)
@@ -71,7 +72,8 @@ class ContatoController extends Controller
 
         return redirect()
             ->route('contato.index')
-            ->with('sucesso', 'Contato atualizado com sucesso!');
+            ->with('sucesso', 'Contato atualizado com sucesso!'
+        );
     }
 
     public function destroyApi(string $id)

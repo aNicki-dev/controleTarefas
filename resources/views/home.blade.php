@@ -31,6 +31,7 @@
             <div class="filtros">
                 <button class="filtro ativo" onclick="filtrar('todas', event)">Todas</button>
                 <button class="filtro" onclick="filtrar('pendente', event)">Pendentes</button>
+                <button class="filtro" onclick="filtrar('em andamento', event)">Em andamento</button>
                 <button class="filtro" onclick="filtrar('concluída', event)">Concluídas</button>
             </div>
 
@@ -41,7 +42,7 @@
                         <th>Descrição</th>
                         <th>Status</th>
                         <th>Prioridade</th>
-                        <th>Vencimento</th>
+                        <!-- <th>Vencimento</th> -->
                         <th>Ações</th>
                     </tr>
                 </thead>
@@ -67,7 +68,7 @@
                                 {{ $t->prioridade }}
                             </span>
                         </td>
-                        <td>{{ $t->dataVencimento ?? '-' }}</td>
+                        <!-- <td>{{ $t->dataVencimento ?? '-' }}</td> -->
                         <td>
                             <div style="display:flex; gap:0.4rem;">
                                 <a href="{{ route('tarefa.edit', $t->id) }}" class="btn-editar">Editar</a>
@@ -83,7 +84,6 @@
                 </tbody>
             </table>
 
-            <a href="{{ url('/tarefa') }}" class="btn-add">+</a>
         </section>
 
         <script>

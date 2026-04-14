@@ -3,27 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Usuario</title>
-    <link rel="stylesheet" href="{{ asset('css/usuario.css') }}">
+    <title>Document</title>
 </head>
 <body>
- <table class="table">
-  <thead>
-    <tr>
-      <th scope="col">ID</th>
-      <th scope="col">Nome</th>
-      <th scope="col">Email</th>
-  </thead>
-  <tbody>
-    @foreach($contato as $c)
-        <tr>
-            <td>{{$c->id}}</td>
-            <td>{{$c->nome}}</td>
-            <td>{{$c->email}}</td>
-        </tr>
-    @endforeach
-  </tbody>
-</table>
-
+    <section>
+        <div>
+            <h1>Usuário</h1>
+        </div>
+        <div>
+            <form action-"usuario-criar" method="post">
+                @csrf
+                <div>
+                    <label for=>Nome</label>
+                    <input type="text" name="txNome">
+                </div>
+                <div>
+                    <label for="">E-mail</label>
+                    <input type="text" name="txEmail">
+                </div>
+                <div>
+                    <label for="">Senha</label>
+                    <input type="password" name="txSenha">
+                </div>
+                <div>
+                    <input type="submit" value="Criar">
+                </div>
+            </form>
+        </div>
+</section>
 </body>
 </html>
