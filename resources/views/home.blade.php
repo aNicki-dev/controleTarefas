@@ -32,8 +32,23 @@
                 <button class="filtro ativo" onclick="filtrar('todas', event)">Todas</button>
                 <button class="filtro" onclick="filtrar('pendente', event)">Pendentes</button>
                 <button class="filtro" onclick="filtrar('em andamento', event)">Em andamento</button>
-                <button class="filtro" onclick="filtrar('concluída', event)">Concluídas</button>
+                <button class="filtro" onclick="filtrar('concluída', event)">Concluídas</button>  
+
+                <a href="/relatorio" class="filtro">
+                    Relatório
+                </a>
+
+                <div class="ordenacao">
+                    <a href="/tarefas/asc" class="btn-ordenar">
+                        <span>⬆</span> A-Z
+                    </a>
+
+                    <a href="/tarefas/desc" class="btn-ordenar">
+                        <span>⬇</span> Z-A
+                    </a>
+                </div>
             </div>
+
 
             <table class="table">
                 <thead>

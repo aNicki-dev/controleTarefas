@@ -70,25 +70,29 @@ Route::delete('/tarefa/{id}', [TarefaController::class, 'destroy'])->name('taref
 
 Route::patch('/tarefa/{id}/status', [TarefaController::class, 'updateStatus'])->name('tarefa.status');
 
+//Aula 12/05 A-Z/Z-A e filtros
+Route::get('/tarefas/{ordem}', [TarefaController::class, 'ordenar']);
 
-//Acessar a View para a criação do usuário
-Route::get('/usuario', function () {
-    return view('usuario');
-});
+Route::get('/relatorio', [TarefaController::class, 'relatorio']);
 
-//Chamar o store para criar o usuário
-Route::post('/usuario-criar','App\Http\Controllers\UsuarioController@store');
+// //Acessar a View para a criação do usuário
+// Route::get('/usuario', function () {
+//     return view('usuario');
+// });
 
-Route::get('/login', function () {
-return view('login');
+// //Chamar o store para criar o usuário
+// Route::post('/usuario-criar','App\Http\Controllers\UsuarioController@store');
 
-})->name('login');
+// Route::get('/login', function () {
+// return view('login');
 
-Route::get('/dashboard', function () {
+// })->name('login');
 
-return view('paineladministrativo/dashboard');
+// Route::get('/dashboard', function () {
 
-})->middleware(Authenticate::class);
+// return view('paineladministrativo/dashboard');
 
-Route::post('/fazerLogin','App\Http\Controllers\UsuarioController@fazerLogin');
-Route::get('/logout','App\Http\Controllers\UsuarioController@fazerLogOut');
+// })->middleware(Authenticate::class);
+
+// Route::post('/fazerLogin','App\Http\Controllers\UsuarioController@fazerLogin');
+// Route::get('/logout','App\Http\Controllers\UsuarioController@fazerLogOut');

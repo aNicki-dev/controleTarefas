@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Tarefa;
+use Illuminate\Support\Facades\DB;
 
 class TarefaController extends Controller
 {
@@ -14,6 +15,42 @@ class TarefaController extends Controller
         return view('tarefa', compact('tarefas')); 
     }
 
+    public function ordenar($ordem = 'asc')
+    {
+        if($ordem != 'asc' && $ordem != 'desc'){
+            $ordem = 'asc';
+        }
+
+        $sql = "select * from tarefa order by id $ordem";
+
+        $tarefas = DB::select($sql);
+
+        return view('home', compact('tarefas'));
+    }
+
+    public function relatorio(){
+    $concluidas = DB::table('tarefa')
+        ->where('status', 'concluída')
+        ->count();
+
+    $andamento = DB::table('tarefa')
+        ->where('status', 'em andamento')
+        ->count();
+
+    $pendentes = DB::table('tarefa')
+        ->where('status', 'pendente')
+        ->count();
+
+    $total = DB::table('tarefa')->count();
+
+    return view('relatorio', compact(
+        'total',
+        'concluidas',
+        'andamento',
+        'pendentes'
+    ));
+}
+    
     public function indexApi()
     {
         $tarefa = Tarefa::all();

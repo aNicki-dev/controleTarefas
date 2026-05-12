@@ -12,7 +12,7 @@ class ContatoController extends Controller
         $contato = Contato::all();     
         return view('contato', compact('contato'));
     }
-    
+
     public function indexApi()
     {
         $contato = Contato::all();
