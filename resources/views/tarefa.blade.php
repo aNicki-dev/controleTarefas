@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="{{ asset('css/tarefa.css') }}">
 </head>
 <body>
-    <header>
+<header>
         <nav class="navbar">
             <img class="logo" src="{{ asset('imagens/logo.png') }}" />
             <div class="nomeSite">Fluxo de Tarefas</div>
@@ -16,9 +16,10 @@
                 <li><a href="{{ url('/tarefa') }}">Tarefa</a></li>
                 <li><a href="{{ url('/consulta') }}">Consultas</a></li>
                 <li><a href="{{ url('/contato') }}">Contato</a></li>
+                <li><a href="{{ url('/dashboard') }}">Dashboard</a></li>
             </ul>
         </nav>
-    </header>
+</header>
 
 
 <div class="container">

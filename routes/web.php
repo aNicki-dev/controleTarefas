@@ -74,6 +74,7 @@ Route::patch('/tarefa/{id}/status', [TarefaController::class, 'updateStatus'])->
 Route::get('/tarefas/{ordem}', [TarefaController::class, 'ordenar']);
 
 Route::get('/relatorio', [TarefaController::class, 'relatorio']);
+Route::get('/dashboard', [TarefaController::class, 'dashboard']);
 
 // //Acessar a View para a criação do usuário
 // Route::get('/usuario', function () {

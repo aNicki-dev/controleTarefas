@@ -16,9 +16,10 @@
                 <li><a href="{{ url('/tarefa') }}">Tarefa</a></li>
                 <li><a href="{{ url('/consulta') }}">Consultas</a></li>
                 <li><a href="{{ url('/contato') }}">Contato</a></li>
+                <li><a href="{{ url('/dashboard') }}">Dashboard</a></li>
             </ul>
         </nav>
-    </header>
+</header>
 
 <div class="cards-container">
     <a href="{{ url('/consulta/geral') }}" class="card">

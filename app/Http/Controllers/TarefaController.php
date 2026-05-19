@@ -50,6 +50,30 @@ class TarefaController extends Controller
         'pendentes'
     ));
 }
+    public function dashboard(){
+    $concluidas = DB::table('tarefa')
+        ->where('status', 'concluída')
+        ->count();
+
+    $andamento = DB::table('tarefa')
+        ->where('status', 'em andamento')
+        ->count();
+
+    $pendentes = DB::table('tarefa')
+        ->where('status', 'pendente')
+        ->count();
+
+    $total = DB::table('tarefa')->count();
+    $naoConcluidas = $pendentes + $andamento;
+
+    return view('dashboard', compact(
+        'total',
+        'concluidas',
+        'andamento',
+        'pendentes',
+        'naoConcluidas'
+    ));
+}
     
     public function indexApi()
     {

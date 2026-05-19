@@ -58,7 +58,9 @@ body {
 
 .tarefas {
     padding: 20px 30px;
-    margin-top: 10px;
+    margin-top: 15px;
+    margin: auto;
+    width: 92%;
 }
 
 .cards {
