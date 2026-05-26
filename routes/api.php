@@ -4,31 +4,41 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\UsuarioController;
-
+use App\Http\Controllers\ContatoController;
+use App\Http\Controllers\TarefaController;
 
 /*
 |--------------------------------------------------------------------------
 | API Routes
 |--------------------------------------------------------------------------
-|
-| Here is where you can register API routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "api" middleware group. Make something great!
-|
 */
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
-Route::get('/contato','App\Http\Controllers\ContatoController@indexApi');
-Route::post('/contato','App\Http\Controllers\ContatoController@storeApi');
-Route::delete('/contato/{id}','App\Http\Controllers\ContatoController@destroyApi');
-Route::put('/contato/{id}','App\Http\Controllers\ContatoController@updateApi');
+
+// CONTATOS
+
+Route::get('/contato', [ContatoController::class, 'indexApi']);
+
+Route::post('/contato', [ContatoController::class, 'storeApi']);
+
+Route::delete('/contato/{id}', [ContatoController::class, 'destroyApi']);
+
+Route::put('/contato/{id}', [ContatoController::class, 'updateApi']);
 
 
-Route::get('/tarefa','App\Http\Controllers\TarefaController@indexApi');
+// TAREFAS
+
+Route::get('/tarefa', [TarefaController::class, 'indexApi']);
 
 
-Route::post('/login', [UsuarioController::class, 'login']);
-Route::middleware('auth:sanctum')->get('/perfil', [UsuarioController::class, 'perfil']);
+// AUTH
+
+Route::post('/register', [UsuarioController::class, 'store']);
+Route::post('/login', [UsuarioController::class, 'fazerLogin']);
+Route::middleware('auth:sanctum')->get(
+    '/perfil',
+    [UsuarioController::class, 'perfil']
+);

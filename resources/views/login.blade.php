@@ -1,34 +1,50 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Login</title>
+
+    <link rel="stylesheet" href="{{ asset('css/login.css') }}">
 </head>
 <body>
-    <section>
-        <div>
-            <form action="/fazerLogin" method="post">
-                @csrf
-                <div>
-                    <label for="">E-mail</label>
-                    <input type="text" name="email">
-                </div>
-                <div>
-                    <label for="">Senha</label>
-                    <input type="password" name="password">
-                </div>
-                <div>
-                    <input type="submit" value-"Entrar">
-                </div>
-                <div>
-                    <p>
-                        Não tem uma conta?
-                        <a href="/usuario"> Clique aqui para criar uma. </a>
-                    </p>
-                </div>
-            </form>
+
+<div class="container">
+
+    <div class="card-auth">
+
+        <img src="{{ asset('imagens/logo.png') }}" class="logo-auth">
+
+        <h1>Login</h1>
+
+        <form action="/fazerLogin" method="POST">
+            @csrf
+
+            <div class="form-group">
+                <label>E-mail</label>
+                <input type="email" name="email" placeholder="Digite seu e-mail">
+            </div>
+
+            <div class="form-group">
+                <label>Senha</label>
+                <input type="password" name="password" placeholder="Digite sua senha">
+            </div>
+
+            <button type="submit" class="btn-auth">
+                Entrar
+            </button>
+
+        </form>
+
+        <div class="link-auth">
+            <a href="/usuario">
+                Criar conta
+            </a>
         </div>
-    </section>
+
+    </div>
+
+</div>
+
 </body>
 </html>

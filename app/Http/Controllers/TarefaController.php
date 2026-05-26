@@ -12,7 +12,7 @@ class TarefaController extends Controller
     public function index()
     {   
         $tarefas = Tarefa::all();
-        return view('tarefa', compact('tarefas')); 
+        return view('home', compact('tarefas')); 
     }
 
     public function ordenar($ordem = 'asc')

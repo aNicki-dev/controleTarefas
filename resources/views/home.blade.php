@@ -12,7 +12,7 @@
             <img class="logo" src="{{ asset('imagens/logo.png') }}" />
             <div class="nomeSite">Fluxo de Tarefas</div>
             <ul class="nav-links">
-                <li><a href="{{ url('/') }}">Início</a></li>
+                <li><a href="{{ url('/home') }}">Início</a></li>
                 <li><a href="{{ url('/tarefa') }}">Tarefa</a></li>
                 <li><a href="{{ url('/consulta') }}">Consultas</a></li>
                 <li><a href="{{ url('/contato') }}">Contato</a></li>
