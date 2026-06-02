@@ -8,11 +8,10 @@ use Illuminate\Support\Facades\DB;
 
 class TarefaController extends Controller
 {
-
     public function index()
     {   
         $tarefas = Tarefa::all();
-        return view('home', compact('tarefas')); 
+        return view('tarefa', compact('tarefas')); 
     }
 
     public function ordenar($ordem = 'asc')
@@ -25,7 +24,7 @@ class TarefaController extends Controller
 
         $tarefas = DB::select($sql);
 
-        return view('home', compact('tarefas'));
+        return view('tarefa', compact('tarefas'));
     }
 
     public function relatorio(){

@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Hash;
 
 class UsuarioController extends Controller
 {
+
     public function store(Request $request)
     {
         $user = new User();
@@ -19,23 +20,22 @@ class UsuarioController extends Controller
 
         $user->save();
 
-        Auth::login($user);
-
-        return redirect('/home');
+        return redirect('/login')
+            ->with('mensagem', 'Usuário cadastrado com sucesso!');
     }
 
     public function fazerLogin(Request $request)
     {
-        $credenciais = [
-            'email' => $request->txEmail,
-            'password' => $request->txSenha
+        $credenciais = [ 
+            'email' => $request->email,
+            'password' => $request->password
         ];
 
         if(Auth::attempt($credenciais)){
 
             $request->session()->regenerate();
 
-            return redirect('dashboard');
+            return redirect('home');
 
         }
 
@@ -46,6 +46,10 @@ class UsuarioController extends Controller
     public function fazerLogOut(Request $request)
     {
         Auth::logout();
+
+        $request->session()->invalidate();
+
+        $request->session()->regenerateToken();
 
         return redirect('/login');
     }

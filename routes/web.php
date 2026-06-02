@@ -7,6 +7,7 @@ use App\Models\Usuario;
 use App\Http\Controllers\ContatoController;
 use App\Http\Controllers\TarefaController;
 use App\Http\Controllers\UsuarioController;
+use App\Http\Controllers\HomeController;
 
 use App\Http\Middleware\Authenticate;
 
@@ -58,7 +59,7 @@ Route::get('/logout', [UsuarioController::class, 'fazerLogOut']);
 |--------------------------------------------------------------------------
 */
 
-Route::get('/home', [TarefaController::class, 'index'])
+Route::get('/home', [HomeController::class, 'home'])
     ->middleware(Authenticate::class);
 
 

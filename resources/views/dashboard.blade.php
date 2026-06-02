@@ -19,6 +19,7 @@
                 <li><a href="{{ url('/consulta') }}">Consultas</a></li>
                 <li><a href="{{ url('/contato') }}">Contato</a></li>
                 <li><a href="{{ url('/dashboard') }}">Dashboard</a></li>
+                <li><a href="{{ url('/logout') }}">Sair</a></li>
             </ul>
         </nav>
 </header>
@@ -200,6 +201,7 @@ function(){
 });
 
 </script>
+
 
 </body>
 </html>
