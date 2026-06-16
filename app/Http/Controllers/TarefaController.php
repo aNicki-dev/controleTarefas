@@ -24,7 +24,7 @@ class TarefaController extends Controller
 
         $tarefas = DB::select($sql);
 
-        return view('tarefa', compact('tarefas'));
+        return view('home', compact('tarefas'));
     }
 
     public function relatorio(){
